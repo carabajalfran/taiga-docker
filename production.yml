@@ -29,6 +29,8 @@ x-environment:
   # ...your customizations go here
   ENABLE_SLACK: "True"
   SERVER_ENV: "prod"
+  DJANGO_SETTINGS_MODULE: "tuxdi_user_admin.settings"
+  PYTHONPATH: "/opt/tuxdi-extensions:/taiga-back"
 
 x-volumes:
   &prod-back-volumes
@@ -36,6 +38,7 @@ x-volumes:
   - taiga-static-data:/taiga-back/static
   - taiga-media-data:/taiga-back/media
   - ./settings/config.py:/taiga-back/settings/config.py
+  - ./overrides/tuxdi-user-admin:/opt/tuxdi-extensions/tuxdi_user_admin:ro
 
 services:
   taiga-back:

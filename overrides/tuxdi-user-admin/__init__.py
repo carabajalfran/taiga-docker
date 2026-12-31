@@ -1,0 +1,1 @@
+"""Taiga user administration extension."""
